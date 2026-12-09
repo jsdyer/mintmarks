@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
-  <link rel="stylesheet" href="./style.css">
+  <title>Look up Canadian coin mintages by year · CoolCode</title>
+  <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./style.css">
   <script type="module" src="./app.mjs"></script>
   {{VISIT_COUNTER}}
 </head>
@@ -16,25 +16,19 @@
     <h1>{{TITLE}}</h1>
     <p class="intro">{{DESCRIPTION}}</p>
     {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
-      </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
-    </section>
-    <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
-  </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
-</body>
-</html>
+<noscript>Enable JavaScript to use the interactive controls.</noscript>
+
+<div class="grid"><article><div class="row"><div id="coin" aria-hidden="true"></div><div><label>Coin<select id="kind"></select></label><label>Sample year<select id="year"></select></label></div></div>
+<p class="big" id="number" role="status"></p><p id="explain"></p>
+<div class="row"><button id="prev">Earlier</button><button id="next">Later</button><button id="switch">Compare coins in this year</button></div>
+<h2 id="heading"></h2><div id="bars"></div>
+<p class="note">Selected years only. Tap a bar to inspect it. A zero is the Mint’s published circulation count. A dash means this selection has no figure. The coin symbol is an illustration.</p>
+<a id="source">Full year list at the Royal Canadian Mint ↗</a></article>
+<div><aside class="tint"><h2>Which year had the smallest run?</h2><p id="question"></p><div id="answers" class="row"></div><p id="result" role="status"></p><button id="again">Another question</button></aside>
+<section><h2>Look up a coin or banknote</h2><p>Try a country, ruler or design. Each search uses one request from a shared monthly allowance.</p>
+<form id="lookup"><label>Search Numista<input id="q" required minlength="2" maxlength="70" value="Canada 25 cents 1991"></label><button class="primary">Search Numista</button></form>
+<p id="notice" role="status"></p><div id="results"></div><small>Source · <a href="https://en.numista.com/">Numista</a>. A search sends your words to CoolCode and Numista. Results are displayed temporarily. Open a matching N# for details and any estimates.</small></section>
+<aside><h2>What is mine worth?</h2><p>Mintage counts how many were made. Condition, variety, demand and how many survived can all affect price. Compare completed sales of the same variety and grade.</p><a id="save">Record my own coin in Collector Catalogue →</a><p><a href="/stampshelf/">Try an 1892 stamp shop</a></p></aside></div></div>
+<p>Selected circulation figures checked December 9, 2026. Annual totals can cover multiple designs. Independent project by CoolCode.</p>
+<!-- common-use-links -->
+<footer>By Jeffrey Dyer · {{ISSUE_LINK}} · <a href="/datadrawer/">Explore Data Drawer</a></footer></main></body></html>

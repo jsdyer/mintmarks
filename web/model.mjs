@@ -1,7 +1,22 @@
-// Keep transformations separate from the DOM so they can be tested directly.
-export function cleanLines(text) {
-  if (typeof text !== 'string') throw new TypeError('Expected text');
-  const lines = text.split(/\r\n|\r|\n/).map(line => line.trim()).filter(Boolean);
-  const unique = [...new Set(lines)];
-  return { text: unique.join('\n'), count: unique.length, removed: lines.length - unique.length };
+export function series(all, k, y, cross) {
+  return cross
+    ? Object.entries(all).map(([kind, c]) => ({
+        kind,
+        year: y,
+        label: kind + "¢",
+        n: c.years[y],
+      }))
+    : Object.entries(all[k].years).map(([year, n]) => ({
+        kind: k,
+        year,
+        label: year,
+        n,
+      }));
+}
+export function quiz(years, random = Math.random) {
+  let bag = Object.keys(years).filter((y) => years[y] > 0),
+    a = [];
+  while (bag.length && a.length < 3)
+    a.push(bag.splice(Math.floor(random() * bag.length), 1)[0]);
+  return a.sort();
 }

@@ -1,16 +1,25 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "mintmarks",
+  "title": "Mint Marks",
+  "description": "Pick a coin and a year. See how many Canada made, compare nearby years and try a pocket change quiz.",
+  "category": "money",
+  "tags": [
+    "numismatics",
+    "coins",
+    "quarter",
+    "penny",
+    "nickel",
+    "dime",
+    "mintage",
+    "Numista"
+  ],
+  "icon": "wallet",
+  "url": "/mintmarks/",
+  "source": "https://github.com/jsdyer/mintmarks",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "mixed",
+    "detail": "Selected Royal Canadian Mint circulation figures, checked December 9, 2026. Optional searches use Numista on request."
   }
 }
