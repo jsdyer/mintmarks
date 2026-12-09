@@ -29,6 +29,12 @@ with sync_playwright() as pw:
         p.click("#switch")
         p.select_option("#year", "2020")
         assert p.locator("#bars button:disabled").count() == 1
+        p.select_option("#kind", "200")
+        p.select_option("#year", "1996")
+        assert "375,483,000" in p.inner_text("#number")
+        assert p.input_value("#q") == "Canada 2 dollars 1996"
+        p.select_option("#kind", "25")
+        p.select_option("#year", "2020")
         p.reload()
         assert p.input_value("#year") == "2020"
         p.route(

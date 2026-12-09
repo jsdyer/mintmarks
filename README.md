@@ -3,7 +3,7 @@
 [Open Mint Marks](https://coolcode.ca/mintmarks/) · By Jeffrey Dyer
 
 <!-- coolcode:guide -->
-Compare the 1991 quarter with 1990 and 1992. Switch to other denominations in the same year, guess the smallest run or enter your own search for a live Numista catalogue match. Mintage alone cannot value a coin.
+Compare the 1991 quarter with 1990 and 1992, the first loonie in 1987 or the first toonie in 1996. The selected Mint circulation totals are independent of the live search quota. Type any year in the separate Numista search. Switch to other denominations in the same year, guess the smallest run or enter your own search for a live Numista catalogue match. Mintage alone cannot value a coin.
 <!-- /coolcode:guide -->
 
 ## Expand or customize

@@ -1,5 +1,5 @@
 import { coins } from "./coins.mjs";
-import { series, quiz } from "./model.mjs";
+import { series, quiz, face, possibleMatch } from "./model.mjs";
 const $ = (id) => document.getElementById(id),
   fmt = (n) => (n == null ? "—" : n.toLocaleString("en-CA")),
   params = new URLSearchParams(location.search);
@@ -7,7 +7,16 @@ let kind = Object.hasOwn(coins, params.get("coin")) ? params.get("coin") : "25",
   year = params.get("year") || "1991",
   cross = params.get("view") === "year";
 for (const [id, c] of Object.entries(coins))
-  $("kind").add(new Option(c.label + " · " + id + "¢", id));
+  $("kind").add(new Option(c.label + " · " + face(id), id));
+let active;
+function clearResults() {
+  active?.abort();
+  active = undefined;
+  $("lookup").querySelector("button").disabled = false;
+  $("results").replaceChildren();
+  $("notice").textContent = "";
+}
+$("q").oninput = clearResults;
 function show(update = true) {
   const c = coins[kind],
     years = Object.keys(c.years);
@@ -20,7 +29,7 @@ function show(update = true) {
   $("year").value = year;
   $("prev").disabled = year === years[0];
   $("next").disabled = year === years.at(-1);
-  $("coin").textContent = kind + "¢\n" + year;
+  $("coin").textContent = face(kind) + "\n" + year;
   const n = c.years[year];
   $("number").textContent = fmt(n) + " made for circulation";
   const older = years[years.indexOf(year) - 1],
@@ -40,9 +49,20 @@ function show(update = true) {
   $("source").href = c.source;
   $("save").href =
     "/collectorcatalogue/?kind=Coin&item=" +
-    encodeURIComponent(year + " Canadian " + kind + "¢");
+    encodeURIComponent(year + " Canadian " + face(kind));
   $("q").value =
-    "Canada " + kind + " cent" + (kind === "1" ? "" : "s") + " " + year;
+    Number(kind) >= 100
+      ? "Canada " +
+        Number(kind) / 100 +
+        " dollar" +
+        (kind === "100" ? "" : "s") +
+        " " +
+        year
+      : "Canada " + kind + " cent" + (kind === "1" ? "" : "s") + " " + year;
+  clearResults();
+  $("coverage").textContent =
+    years.length +
+    " selected years for this coin. The chart uses Royal Canadian Mint circulation counts. Changing years here uses no Numista requests.";
   $("heading").textContent = cross
     ? "Across denominations in " + year
     : c.label + " production by selected year";
@@ -142,6 +162,7 @@ $("lookup").onsubmit = async (e) => {
     b = form.querySelector("button"),
     q = $("q").value.trim();
   if (q.length < 2) return;
+  const job = (active = new AbortController());
   b.disabled = true;
   $("results").replaceChildren();
   $("notice").textContent = "Checking Numista…";
@@ -150,6 +171,7 @@ $("lookup").onsubmit = async (e) => {
       "https://coolcode-visitor-api.jeffdyer.workers.dev/api/mintmarks/search",
       {
         method: "POST",
+        signal: job.signal,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ q }),
         cache: "no-store",
@@ -157,6 +179,7 @@ $("lookup").onsubmit = async (e) => {
         referrerPolicy: "no-referrer",
       },
     );
+    if (active !== job) return;
     if (!r.ok) {
       $("notice").textContent =
         r.status === 429
@@ -166,7 +189,9 @@ $("lookup").onsubmit = async (e) => {
     }
     const html = await r.text(),
       doc = new DOMParser().parseFromString(html, "text/html");
+    if (active !== job) return;
     for (const a of doc.querySelectorAll("a[data-n]")) {
+      if (!possibleMatch(q, a.textContent)) continue;
       const id = a.dataset.n;
       if (!/^\d+$/.test(id)) continue;
       const link = document.createElement("a");
@@ -177,15 +202,16 @@ $("lookup").onsubmit = async (e) => {
     }
     $("notice").textContent = $("results").children.length
       ? "Numista matches for “" + q + "” · Open an N# to check the issue."
-      : "No matches. Try a shorter description.";
+      : "No match in this small result set. Try a shorter description or open Numista directly.";
   } catch {
+    if (active !== job) return;
     $("notice").textContent =
       "Could not reach the lookup. Try Numista directly.";
   } finally {
-    b.disabled = false;
+    if (active === job) {
+      active = undefined;
+      b.disabled = false;
+    }
   }
 };
-addEventListener("pagehide", () => {
-  $("results").replaceChildren();
-  $("notice").textContent = "";
-});
+addEventListener("pagehide", clearResults);

@@ -1,11 +1,26 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { series, quiz } from "../web/model.mjs";
+import { series, quiz, face, possibleMatch } from "../web/model.mjs";
 import { coins } from "../web/coins.mjs";
 test("separate missing and zero, including new coins", () => {
   const a = series({ ...coins, 50: { years: {} } }, "25", "1997", true);
   assert.equal(a.find((x) => x.kind === "25").n, 0);
-  assert.equal(a.at(-1).n, undefined);
+  assert.equal(a.find((x) => x.kind === "50").n, undefined);
   assert.equal(coins[25].years[1991], 459000);
   assert.deepEqual(quiz({ 1: 0, 2: 3, 3: 4, 4: 5 }), ["2", "3", "4"]);
+});
+
+test("distinguish face values, missing dates and catalogue ranges", () => {
+  assert.equal(face("200"), "$2");
+  assert.equal(face(25), "25¢");
+  assert.equal(coins[200].years[1996], 375483000);
+  assert.equal(coins[200].years[1991], undefined);
+  const q = "Canada 2 dollars 1996";
+  assert.ok(
+    possibleMatch(q, "N#123 · Canada · 2 Dollars - example · 1996–2000"),
+  );
+  assert.ok(
+    !possibleMatch(q, "N#123 · Canada · 2 Dollars - example · 2001–2004"),
+  );
+  assert.ok(!possibleMatch(q, "N#123 · Canada · 1 Dollar - example · 1996"));
 });

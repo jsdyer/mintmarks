@@ -19,13 +19,13 @@
 <noscript>Enable JavaScript to use the interactive controls.</noscript>
 
 <div class="grid"><article><div class="row"><div id="coin" aria-hidden="true"></div><div><label>Coin<select id="kind"></select></label><label>Sample year<select id="year"></select></label></div></div>
-<p class="big" id="number" role="status"></p><p id="explain"></p>
+<p id="coverage" class="note"></p><p class="big" id="number" role="status"></p><p id="explain"></p>
 <div class="row"><button id="prev">Earlier</button><button id="next">Later</button><button id="switch">Compare coins in this year</button></div>
-<h2 id="heading"></h2><div id="bars"></div>
+<p>Try the <a href="?coin=100&amp;year=1987">first loonie in 1987</a> or compare the <a href="?coin=200&amp;year=1996&amp;view=year">first toonie with other 1996 coins</a>.</p><h2 id="heading"></h2><div id="bars"></div>
 <p class="note">Selected years only. Tap a bar to inspect it. A zero is the Mint’s published circulation count. A dash means this selection has no figure. The coin symbol is an illustration.</p>
 <a id="source">Full year list at the Royal Canadian Mint ↗</a></article>
 <div><aside class="tint"><h2>Which year had the smallest run?</h2><p id="question"></p><div id="answers" class="row"></div><p id="result" role="status"></p><button id="again">Another question</button></aside>
-<section><h2>Look up a coin or banknote</h2><p>Try a country, ruler or design. Each search uses one request from a shared monthly allowance.</p>
+<section><h2>Look up a coin or banknote</h2><p>You can type any year here, including years outside the chart. Try a country, ruler or design. Check the exact year on the catalogue page because a date range can have gaps. Each search uses one request from a shared monthly allowance.</p>
 <form id="lookup"><label>Search Numista<input id="q" required minlength="2" maxlength="70" value="Canada 25 cents 1991"></label><button class="primary">Search Numista</button></form>
 <p id="notice" role="status"></p><div id="results"></div><small>Source · <a href="https://en.numista.com/">Numista</a>. A search sends your words to CoolCode and Numista. Results are displayed temporarily. Open a matching N# for details and any estimates.</small></section>
 <aside><h2>What is mine worth?</h2><p>Mintage counts how many were made. Condition, variety, demand and how many survived can all affect price. Compare completed sales of the same variety and grade.</p><a id="save">Record my own coin in Collector Catalogue →</a><p><a href="/stampshelf/">Try an 1892 stamp shop</a></p></aside></div></div>
